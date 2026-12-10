@@ -4,7 +4,7 @@
 
 Health endpoint: http://localhost:3000/health
 
-<img width="1912" height="400" alt="Task-1-Health" src="https://github.com/user-attachments/assets/c1571b61-d31c-4327-b04e-9b1f5f7c9533" />
+<img width="1912" height="295" alt="Task-1-Health" src="https://github.com/user-attachments/assets/c1571b61-d31c-4327-b04e-9b1f5f7c9533" />
 
 A simple Node.js application with an automated CI/CD pipeline using GitHub Actions and Docker.
 
