@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 65px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .status {
+            background: #123b32;
+            color: #4ade80;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .hero {
+            margin-bottom: 45px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 6vw, 48px);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            line-height: 1.7;
+            max-width: 550px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            font-size: 25px;
+        }
+
+        .card p {
+            color: #4ade80;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .actions {
+            margin-top: 35px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #0284c7;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        #result {
+            color: #4ade80;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">Dev<span>Launch</span></div>
+            <div class="status">● Application Online</div>
+        </header>
+
+        <section class="hero">
+            <h1>Welcome to <span>DevLaunch</span></h1>
+            <p>
+                Your simple Node.js application is running successfully.
+                Build, test and deploy your application with confidence.
+            </p>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Application Status</h3>
+                <h2>Running</h2>
+                <p>● All systems operational</p>
+            </div>
+
+            <div class="card">
+                <h3>Technology</h3>
+                <h2>Node.js</h2>
+                <p>JavaScript Runtime</p>
+            </div>
+
+            <div class="card">
+                <h3>Environment</h3>
+                <h2>Development</h2>
+                <p>Ready for deployment</p>
+            </div>
+
+        </section>
+
+        <section class="actions">
+            <h2>Server Health Check</h2>
+            <p style="color:#94a3b8; margin-top:10px;">
+                Check whether your Node.js server is responding.
+            </p>
+
+            <button onclick="checkHealth()">Check Server</button>
+
+            <div id="result"></div>
+        </section>
+
+        <footer>
+            Built with Node.js | DevOps CI/CD Project
+        </footer>
+
+    </div>
+
+    <script>
+        async function checkHealth() {
+            const result = document.getElementById('result');
+            result.textContent = 'Checking server...';
+
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+
+                result.textContent = data.status === 'OK'
+                    ? '✓ Server is healthy!'
+                    : 'Server health check failed.';
+            } catch (error) {
+                result.textContent = '✗ Server is unavailable.';
+            }
+        }
+    </script>
+
+</body>
+</html>
+
