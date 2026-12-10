@@ -11,6 +11,10 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./Task1-NodeJS-CICD
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
